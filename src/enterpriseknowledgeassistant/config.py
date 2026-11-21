@@ -1,0 +1,34 @@
+from functools import lru_cache
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    
+    model_config = SettingsConfigDict(
+        env_file='.env',
+        extra='ignore'
+    )
+    
+    embedding_dim: int = 1024
+    max_upload_bytes: int = 10485760
+    pinecone_api_key: str = ""
+    pinecone_index_name: str = "enterprise-knowledge-assistant"
+    pinecone_cloud: str = 'aws'
+    pinecone_region: str = 'us-east-1'
+    pinecone_ready_timeout: int = 120
+    min_relevance: float = 0.25
+    hitl_enabled: bool = True
+    memory_turns: int = 6
+    aws_region:str='us-east-1'
+    aws_access_key_id:str=''
+    aws_secret_access_key:str=''
+    s3_bucket:str=''
+    database_url:str=''  # PostgreSQL external DB URL 
+    bedrock_embed_model:str='amazon.titan-embed-text-v2:0'
+    bedrock_chat_model:str='amazon.nova-lite-v1:0'
+    
+    
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
